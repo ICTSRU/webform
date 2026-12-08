@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain Migration Request · SRU ICTD</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* SRU Website Domain Migration — Information Request · v2.0 · SRU-ICTD-DNS-MIG-01
+   VOICE: plain, friendly, official. IDEA: a filled-in institutional request form.
+   PICTURE: the form itself, one calm column. COLOUR/TYPE: SRU purple + blue, Cairo.
+   LAYOUT: brand bar → tech-band title → toolbar → numbered section cards → footer. */
+:root{--p:#501e8c;--pd:#3a1464;--pl:#f0ebf8;--b:#0a6eaa;--bl:#e6f3fa;--bg:#f7f5fb;--ink:#241436;--mut:#6b5a80;--line:rgba(80,30,140,.14);--ok:#1b7f4b;--err:#b3261e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Cairo,Tahoma,Arial,sans-serif;overflow-x:clip}
+.ar{direction:rtl;unicode-bidi:isolate}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.hero{color:#fff;padding:26px 0 24px}
+.hero h1{margin:0;font-size:clamp(24px,4vw,34px);line-height:1.15;font-weight:800;text-wrap:balance}
+.hero .sub{margin:4px 0 0;font-size:17px;opacity:.92}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:4px;padding:2px 10px;font-size:13px;white-space:nowrap}
+.chip b{font-weight:700}
+
+.bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(58,20,100,.06)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:10px;padding-bottom:10px}
+.bar #bSubmit{margin-inline-start:auto}
+@media(max-width:640px){.bar .btn{flex:1 1 auto;justify-content:center;padding:0 10px}}
+.btn{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:0 16px;border-radius:4px;border:1px solid var(--p);background:#fff;color:var(--p);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn.pri{background:var(--p);color:#fff}
+.btn:hover{filter:brightness(.95)}.btn:disabled{opacity:.55;cursor:wait}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #8fc3ea;outline-offset:1px}
+.btn svg{width:18px;height:18px}
+
+main{padding:22px 0 40px}
+.intro{background:#fff;border:1px solid var(--line);border-left:4px solid var(--b);border-radius:4px;padding:16px 18px;margin-bottom:18px}
+.intro p{margin:0 0 6px}.intro .ar{color:var(--mut);font-size:15px}
+.reg{background:#fff3c4;color:var(--pd);font-weight:800;padding:1px 6px;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+.regs{background:#fff;border:1px solid var(--line);border-radius:4px;padding:14px 18px 16px;margin-bottom:18px;break-inside:avoid}
+.regs h2{margin:0 0 10px;font-size:17px;color:var(--pd);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.regs h2 .ar{font-size:15px;font-weight:600;color:var(--mut);margin-inline-start:auto}
+.regs ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.regs li{border:1px solid var(--line);border-radius:4px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.regs .lg{height:84px;width:100%;display:flex;align-items:center;justify-content:center}
+.regs img{max-height:84px;max-width:100%;width:auto;height:auto;object-fit:contain}
+.regs small{font-size:13px;color:var(--mut);line-height:1.4}
+@media(max-width:640px){.regs ul{grid-template-columns:minmax(0,1fr)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:4px;margin-bottom:18px}
+.card>h2{break-after:avoid}.f,tr{break-inside:avoid}
+.card>h2{margin:0;padding:12px 18px;background:var(--pl);color:var(--pd);font-size:19px;line-height:1.3;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;border-radius:4px 4px 0 0}
+.card>h2 .ar{font-size:15px;font-weight:600;color:var(--mut);margin-inline-start:auto}
+.card .lead{margin:0;padding:12px 18px 0;color:var(--mut);font-size:15px}
+.body{padding:8px 18px 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+.full{grid-column:1/-1}
+@media(max-width:640px){.body{grid-template-columns:minmax(0,1fr)}}
+
+label.f,fieldset.f{display:block;margin:0;border:0;padding:0}
+.f>span,.f>legend{display:block;font-weight:700;font-size:15px;margin-bottom:5px;padding:0}
+.req{color:var(--err)}
+.hint{display:block;font-weight:400;font-size:13px;color:var(--mut)}
+input[type=text],input[type=email],input[type=tel],input[type=url],input[type=date],input[type=datetime-local],select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid #cfc4e0;border-radius:4px;padding:9px 11px;min-height:44px}
+textarea{min-height:84px;resize:vertical}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:inline-flex;align-items:center;gap:7px;border:1px solid #cfc4e0;border-radius:4px;padding:8px 12px;min-height:44px;cursor:pointer;font-size:15px;background:#fff}
+.opts label:has(input:checked){border-color:var(--p);background:var(--pl);color:var(--pd);font-weight:700}
+.opts input{accent-color:var(--p);width:18px;height:18px;margin:0}
+.bad{outline:2px solid var(--err);outline-offset:3px;border-radius:4px}
+
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{background:#faf8fd;color:var(--pd);text-align:left;font-weight:700;padding:8px;border:1px solid var(--line)}
+td{border:1px solid var(--line);padding:6px;vertical-align:top}
+td input,td select{min-height:40px;padding:7px 8px;font-size:15px}
+.dns col.t{width:110px}.dns col.h{width:20%}.dns col.ttl{width:90px}.dns col.x{width:46px}
+.x{border:0;background:none;color:var(--err);font-size:22px;width:40px;height:40px;cursor:pointer;border-radius:4px}
+.comp td:first-child{font-weight:600}.comp td{padding:8px}
+@media(max-width:640px){
+  .dns,.dns tbody{display:block;width:100%}.dns colgroup,.dns thead{display:none}.dns tr{display:grid;grid-template-columns:minmax(0,1fr) 46px;border:1px solid var(--line);border-radius:4px;margin-bottom:10px;padding:6px}
+  .dns td{border:0;padding:3px}.dns td:not(.xc){grid-column:1}.dns td.xc{grid-column:2;grid-row:1}
+  .dns td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(--mut)}
+  .comp thead{display:none}.comp tr{display:block;border-bottom:1px solid var(--line);padding:6px 0}.comp td{display:block;border:0}
+}
+.next{background:var(--bl);border-radius:4px;padding:14px 18px;font-size:15px}
+.next b{color:var(--b)}
+.filelink{font-size:14px;word-break:break-all;margin-top:6px}
+.filelink a{color:var(--b)}
+
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--pd);color:#fff;padding:11px 18px;border-radius:4px;font-size:15px;max-width:min(92vw,560px);z-index:60;transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}.toast.err{background:var(--err)}
+
+.ov{position:fixed;inset:0;background:rgba(36,20,54,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.ov.on{display:flex}
+.dlg{background:#fff;border-radius:4px;width:min(560px,100%);max-height:90vh;overflow:auto;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.dlg h3{margin:0;padding:14px 18px;background:var(--p);color:#fff;font-size:18px;border-radius:4px 4px 0 0}
+.dlg .in{padding:16px 18px;display:grid;gap:12px}
+.dlg .act{display:flex;justify-content:flex-end;gap:8px;padding:0 18px 16px}
+.list{display:grid;gap:6px}
+.list button{font:inherit;text-align:left;background:#fff;border:1px solid var(--line);border-radius:4px;padding:8px 12px;cursor:pointer;min-height:44px}
+.list button:hover{background:var(--pl)}.list small{color:var(--mut)}
+.ver{font-size:12px;opacity:.85;color:#fff;margin-top:4px;width:100%;text-align:center}
+
+.ponly{display:none}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;font-size:12px}
+  .bar,.no-print,.toast,.ov,.x,#addRow,input[type=file]{display:none!important}
+  .ponly{display:block}
+  .hero{color:var(--pd);padding:8px 0;border-bottom:2px solid var(--p)}
+  .chip{border-color:#cfc4e0;background:#fff}
+  .card{border-color:#ddd}.card>h2{background:#f3f0f8;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .card input[type],.card select,.card textarea{min-height:0;padding:4px 6px;font-size:12px;border-color:#ccc}
+  textarea{resize:none;overflow:hidden}
+  ::placeholder{color:transparent}
+  .opts label{border:0;padding:0 8px 0 0;min-height:0}
+  .opts label:not(:has(input:checked)){color:#999}
+  main{padding:8px 0}
+}
+</style>
+<?!= include('BrandStyles'); ?>
+</head>
+<body>
+
+<div class="sru-brandbar"><div class="in" dir="rtl">
+  <img src="<?!= logos.sru ?>" alt="Sulaiman Al Rajhi University">
+  <img src="<?!= logos.ictd ?>" alt="Executive Directorate of Communications &amp; IT">
+</div></div>
+
+<header class="hero sru-tech-bg"><div class="wrap">
+  <h1>Moving the university website to sr.edu.sa</h1>
+  <p class="sub ar">طلب معلومات نقل الموقع الإلكتروني إلى النطاق الرسمي</p>
+  <div class="chips">
+    <span class="chip">Reference: <b id="refChip">New</b></span>
+    <span class="chip">Status: <b id="stChip">Not saved</b></span>
+    <span class="chip" id="updChip" hidden>Saved: <b id="updAt"></b></span>
+    <span class="chip">Signed in: <b id="who"></b></span>
+    <span class="chip">SRU-ICTD-DNS-MIG-01 · v2.0</span>
+  </div>
+</div></header>
+
+<nav class="bar" aria-label="Form actions"><div class="wrap">
+  <button class="btn" id="bNew" type="button" title="Start a new, empty request">New</button>
+  <button class="btn" id="bOpen" type="button" title="Open a saved request"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Open</button>
+  <button class="btn" id="bSave" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v6h9V3M7 21v-7h10v7"/></svg>Save draft</button>
+  <button class="btn" id="bPrint" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></svg>Print / PDF</button>
+  <button class="btn" id="bMail" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>Email</button>
+  <button class="btn pri" id="bSubmit" type="button">Submit</button>
+</div></nav>
+
+<main><div class="wrap">
+<form id="frm" novalidate autocomplete="off">
+
+  <section class="intro">
+    <p>Moving the university website from <b>new.sr.edu.sa</b> to the official address <b>sr.edu.sa</b>. ICTD manages the university's DNS (hosted with GoDaddy) and will make the switch once the checks below are done.</p>
+    <p><mark class="reg">Please fill in the information below as per the requirements of the regulatory authorities.</mark> Short answers are fine, and you can save a draft and come back later.</p>
+    <p class="ar">نقل موقع الجامعة من new.sr.edu.sa إلى النطاق الرسمي sr.edu.sa. <mark class="reg">يرجى تعبئة المعلومات أدناه وفقًا لمتطلبات الجهات التنظيمية</mark>، ويمكن حفظ مسودة والعودة إليها لاحقًا.</p>
+  </section>
+
+  <section class="regs" aria-labelledby="hRegs">
+    <h2 id="hRegs">Regulatory references <span class="ar">المرجعية التنظيمية</span></h2>
+    <ul>
+      <li><div class="lg"><img src="<?!= logos.nca ?>" alt="National Cybersecurity Authority (NCA)"></div><small>Cybersecurity controls (ECC)<br><span class="ar">ضوابط الأمن السيبراني</span></small></li>
+      <li><div class="lg"><img src="<?!= logos.cst ?>" alt="Communications, Space &amp; Technology Commission (CST)"></div><small>Hosting &amp; communications regulations<br><span class="ar">تنظيمات الاستضافة والاتصالات</span></small></li>
+      <li><div class="lg"><img src="<?!= logos.sdaia ?>" alt="Saudi Data &amp; AI Authority (SDAIA)"></div><small>Data protection &amp; data residency<br><span class="ar">حماية البيانات ومكان حفظها</span></small></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Contact details <span class="ar">بيانات المُعِدّ</span></h2>
+    <p class="lead" id="profNote" hidden>Filled in from your university profile. You can change anything here.</p>
+    <div class="body">
+      <label class="f"><span>Your name <i class="req">*</i></span><input type="text" name="resp_name" required></label>
+      <label class="f"><span>Organization / department <i class="req">*</i></span><input type="text" name="resp_org" required placeholder="e.g. web agency or SRU department"></label>
+      <label class="f"><span>Email <i class="req">*</i></span><input type="email" name="resp_email" required></label>
+      <label class="f"><span>Phone</span><input type="tel" name="resp_phone"></label>
+      <label class="f"><span>Date</span><input type="date" name="resp_date"></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>1. Domain &amp; DNS <span class="ar">النطاق وسجلات DNS</span></h2>
+    <p class="lead">Add both <b>sr.edu.sa</b> and <b>www.sr.edu.sa</b> to the Netlify site, then copy the DNS records exactly as Netlify shows them.</p>
+    <div class="body">
+      <fieldset class="f full" data-req="dom_added"><legend>Have both domains been added to the Netlify site? <i class="req">*</i></legend>
+        <div class="opts"><label><input type="radio" name="dom_added" value="Yes, both">Yes, both</label><label><input type="radio" name="dom_added" value="Only one">Only one</label><label><input type="radio" name="dom_added" value="Not yet">Not yet</label></div></fieldset>
+      <fieldset class="f full"><legend>Which should be the main (primary) address?</legend>
+        <div class="opts"><label><input type="radio" name="dom_primary" value="sr.edu.sa">sr.edu.sa</label><label><input type="radio" name="dom_primary" value="www.sr.edu.sa">www.sr.edu.sa</label></div></fieldset>
+      <div class="f full"><span style="font-weight:700;font-size:15px">DNS records we need to add<em class="hint">Type, host, value and TTL as shown in Netlify: A for sr.edu.sa, CNAME for www, plus any AAAA, TXT or CAA records.</em></span>
+        <table class="dns"><colgroup><col class="t"><col class="h"><col><col class="ttl"><col class="x"></colgroup>
+          <thead><tr><th>Type</th><th>Host</th><th>Value / points to</th><th>TTL</th><th class="no-print"></th></tr></thead>
+          <tbody id="dnsBody"></tbody></table>
+        <button class="btn no-print" id="addRow" type="button" style="margin-top:8px">+ Add record</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2. SSL &amp; security <span class="ar">شهادات SSL والأمن</span></h2>
+    <p class="lead">Both addresses need HTTPS, with certificates that renew on their own.</p>
+    <div class="body">
+      <fieldset class="f" data-req="ssl_both"><legend>SSL certificate for both domains? <i class="req">*</i></legend>
+        <div class="opts"><label><input type="radio" name="ssl_both" value="Yes">Yes</label><label><input type="radio" name="ssl_both" value="No">No</label></div></fieldset>
+      <fieldset class="f"><legend>Renews automatically?</legend>
+        <div class="opts"><label><input type="radio" name="ssl_renew" value="Yes">Yes</label><label><input type="radio" name="ssl_renew" value="No">No</label></div></fieldset>
+      <fieldset class="f"><legend>HTTPS forced for every visitor?</legend>
+        <div class="opts"><label><input type="radio" name="https_force" value="Yes">Yes</label><label><input type="radio" name="https_force" value="No">No</label></div></fieldset>
+      <fieldset class="f full"><legend>Which protections are in place?<em class="hint">Tick all that apply.</em></legend>
+        <div class="opts">
+          <label><input type="checkbox" name="sec_features" value="DDoS protection">DDoS protection</label>
+          <label><input type="checkbox" name="sec_features" value="Web application firewall (WAF)">Web application firewall</label>
+          <label><input type="checkbox" name="sec_features" value="Security monitoring">Security monitoring</label>
+          <label><input type="checkbox" name="sec_features" value="Access & security logs">Access &amp; security logs</label>
+          <label><input type="checkbox" name="sec_features" value="Logs can be shared with SRU (SIEM)">Logs shared with SRU</label>
+        </div></fieldset>
+      <label class="f full"><span>Anything else about security?</span><textarea name="sec_notes"></textarea></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>3. Hosting &amp; compliance <span class="ar">الاستضافة والامتثال</span></h2>
+    <p class="lead">Saudi rules (CST, NCA and data residency) cover where the site and its data live. Tell us where things are, and attach the provider's confirmation if you have it.</p>
+    <div class="body">
+      <label class="f" data-req="host_location"><span>Where is the website hosted? <i class="req">*</i><em class="hint">Country / region / data centre.</em></span><input type="text" name="host_location" required></label>
+      <fieldset class="f" data-req="ksa_hosting"><legend>Can it be hosted inside Saudi Arabia? <i class="req">*</i></legend>
+        <div class="opts"><label><input type="radio" name="ksa_hosting" value="Yes">Yes</label><label><input type="radio" name="ksa_hosting" value="No">No</label><label><input type="radio" name="ksa_hosting" value="Not sure">Not sure</label></div></fieldset>
+      <label class="f full"><span>Where is the data stored, processed and backed up?</span><textarea name="data_locations"></textarea></label>
+      <label class="f full"><span>Where are the CDN locations?<em class="hint">Does the CDN have points of presence in Saudi Arabia?</em></span><textarea name="cdn_locations"></textarea></label>
+      <div class="f full"><span style="font-weight:700;font-size:15px">Does the setup meet these requirements?</span>
+        <table class="comp"><thead><tr><th>Requirement</th><th>Answer</th></tr></thead><tbody>
+          <tr><td>CST regulations</td><td><div class="opts"><label><input type="radio" name="comp_cst" value="Yes">Yes</label><label><input type="radio" name="comp_cst" value="Partly">Partly</label><label><input type="radio" name="comp_cst" value="No">No</label><label><input type="radio" name="comp_cst" value="Not sure">Not sure</label></div></td></tr>
+          <tr><td>NCA cybersecurity controls (ECC)</td><td><div class="opts"><label><input type="radio" name="comp_nca" value="Yes">Yes</label><label><input type="radio" name="comp_nca" value="Partly">Partly</label><label><input type="radio" name="comp_nca" value="No">No</label><label><input type="radio" name="comp_nca" value="Not sure">Not sure</label></div></td></tr>
+          <tr><td>Saudi data residency</td><td><div class="opts"><label><input type="radio" name="comp_residency" value="Yes">Yes</label><label><input type="radio" name="comp_residency" value="Partly">Partly</label><label><input type="radio" name="comp_residency" value="No">No</label><label><input type="radio" name="comp_residency" value="Not sure">Not sure</label></div></td></tr>
+        </tbody></table></div>
+      <label class="f full"><span>Compliance notes</span><textarea name="comp_notes"></textarea></label>
+      <label class="f"><span>Link to supporting document</span><input type="url" name="evidence_link" placeholder="https://"></label>
+      <label class="f"><span>Or upload it<em class="hint">PDF or image, up to 10 MB. Saved to the ICTD Drive folder.</em></span><input type="file" id="evFile" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx">
+        <input type="hidden" name="evidence_file"><div class="filelink" id="evLink"></div></label>
+      <label class="f full"><span>If the current hosting doesn't meet these rules, what are the options inside Saudi Arabia?</span><textarea name="ksa_alternatives"></textarea></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>4. Migration plan <span class="ar">خطة النقل</span></h2>
+    <p class="lead">When and how the switch will happen, and how we'd undo it if something goes wrong.</p>
+    <div class="body">
+      <fieldset class="f full" data-req="own_access"><legend>Will the university have owner-level access to the hosting account? <i class="req">*</i></legend>
+        <div class="opts"><label><input type="radio" name="own_access" value="Yes">Yes</label><label><input type="radio" name="own_access" value="No">No</label><label><input type="radio" name="own_access" value="To be arranged">To be arranged</label></div></fieldset>
+      <label class="f"><span>Proposed date &amp; time</span><input type="datetime-local" name="mig_date"></label>
+      <label class="f"><span>Expected downtime</span><input type="text" name="mig_downtime" placeholder="e.g. none, or about 15 minutes"></label>
+      <label class="f full"><span>Rollback plan</span><textarea name="mig_rollback"></textarea></label>
+      <fieldset class="f full"><legend>Will everything that works today keep working (forms, integrations, analytics)?</legend>
+        <div class="opts"><label><input type="radio" name="integ_ok" value="Yes">Yes</label><label><input type="radio" name="integ_ok" value="Partly">Partly</label><label><input type="radio" name="integ_ok" value="No">No</label></div></fieldset>
+      <label class="f full"><span>Integrations or anything to watch</span><textarea name="integ_notes"></textarea></label>
+      <label class="f full"><span>Anything else we should know?</span><textarea name="comments"></textarea></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>5. ICTD review <span class="ar">مراجعة الإدارة (داخلي)</span></h2>
+    <p class="lead">Filled in by ICTD after checking the answers.</p>
+    <div class="body">
+      <label class="f"><span>Reviewer</span><input type="text" name="ictd_reviewer"></label>
+      <label class="f"><span>Decision</span><select name="ictd_decision"><option value="">—</option><option>Pending review</option><option>Approved for go-live</option><option>More information needed</option><option>Not approved</option></select></label>
+      <label class="f full"><span>Review notes</span><textarea name="ictd_notes"></textarea></label>
+    </div>
+  </section>
+
+  <p class="next"><b>What happens next:</b> once we've checked your answers, ICTD will schedule the DNS change and go-live. The final move depends on the technical, cybersecurity and compliance checks passing.</p>
+  <p class="ponly" style="font-size:11px;color:#6b5a80">Printed <span id="pDate"></span> · ITOC — IT Operations Center · ICTD · Sulaiman Al Rajhi University</p>
+</form>
+</div></main>
+
+<footer class="sru-footer sru-tech-bg-dark"><div class="in">
+  <div class="sru-support"><b>For Support:</b> Dial <span class="star">*</span> <span class="or">or</span> Send email to: <a href="mailto:servicedesk@sr.edu.sa">servicedesk@sr.edu.sa</a></div>
+  <a class="sru-itoc" href="https://ictsru.github.io/ITOC/#forms" target="_blank" rel="noopener"><img src="<?!= logos.itoc ?>" alt="ITOC — IT Operations Center"></a>
+  <div class="ver">Domain Migration Request · v2.0</div>
+</div></footer>
+
+<!-- Open saved -->
+<div class="ov" id="ovOpen" role="dialog" aria-modal="true" aria-labelledby="hOpen"><div class="dlg">
+  <h3 id="hOpen">Open a saved request</h3>
+  <div class="in">
+    <label class="f"><span>Reference number</span><input type="text" id="openRef" placeholder="DNSMIG-2026-0001"></label>
+    <div class="list" id="openList"><small>Loading recent requests…</small></div>
+  </div>
+  <div class="act"><button class="btn" type="button" data-close>Cancel</button><button class="btn pri" type="button" id="openGo">Open</button></div>
+</div></div>
+
+<!-- Email -->
+<div class="ov" id="ovMail" role="dialog" aria-modal="true" aria-labelledby="hMail"><div class="dlg">
+  <h3 id="hMail">Email this request</h3>
+  <div class="in">
+    <p style="margin:0;font-size:14px;color:var(--mut)">The form is saved first, then sent as an email with a PDF copy attached. A copy of the PDF is kept in the ICTD Drive folder.</p>
+    <label class="f"><span>To <i class="req">*</i><em class="hint">Separate several addresses with commas.</em></span><input type="text" id="mTo"></label>
+    <label class="f"><span>CC</span><input type="text" id="mCc"></label>
+    <label class="f"><span>Message</span><textarea id="mMsg"></textarea></label>
+  </div>
+  <div class="act"><button class="btn" type="button" data-close>Cancel</button><button class="btn pri" type="button" id="mSend">Send</button></div>
+</div></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const BOOT = <?!= boot ?>;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const frm = $('#frm'), dnsBody = $('#dnsBody');
+const TYPES = ['A','AAAA','CNAME','TXT','CAA','ALIAS / ANAME','Other'];
+let REF = '', STATUS = '', pendingFile = null, dirty = false, armNew = false;
+const run = (fn, ...args) => new Promise((res, rej) => google.script.run.withSuccessHandler(res).withFailureHandler(e => rej(e))[fn](...args));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function toast(msg, err){ const t = $('#toast'); t.textContent = msg; t.classList.toggle('err', !!err); t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), err ? 6000 : 3500); }
+function busy(on){ $$('.bar .btn, #mSend, #openGo').forEach(b => b.disabled = on); }
+
+/* DNS rows */
+function addDns(r){
+  r = r || {};
+  const tr = document.createElement('tr');
+  tr.innerHTML = '<td data-l="Type"><select data-k="type">' + TYPES.map(t => '<option' + (t === r.type ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></td>'
+    + '<td data-l="Host"><input type="text" data-k="host" placeholder="@ or www"></td>'
+    + '<td data-l="Value / points to"><input type="text" data-k="value"><input type="text" data-k="notes" placeholder="Note (optional)" style="margin-top:4px"></td>'
+    + '<td data-l="TTL"><input type="text" data-k="ttl" placeholder="3600"></td>'
+    + '<td class="xc"><button class="x" type="button" title="Remove record" aria-label="Remove record">×</button></td>';
+  ['host','value','notes','ttl'].forEach(k => tr.querySelector('[data-k="' + k + '"]').value = r[k] || '');
+  dnsBody.appendChild(tr);
+}
+function defaultDns(){ dnsBody.innerHTML = ''; [{type:'A',host:'@',ttl:'3600'},{type:'CNAME',host:'www',ttl:'3600'},{type:'TXT',host:'@',ttl:'3600'}].forEach(addDns); }
+dnsBody.addEventListener('click', e => { if (e.target.closest('.x')) { e.target.closest('tr').remove(); dirty = true; } });
+$('#addRow').addEventListener('click', () => { addDns(); dirty = true; });
+
+/* collect / fill */
+function collect(){
+  const fields = {};
+  frm.querySelectorAll('[name]').forEach(el => {
+    const k = el.name;
+    if (el.type === 'radio') { if (el.checked) fields[k] = el.value; else if (!(k in fields)) fields[k] = ''; }
+    else if (el.type === 'checkbox') { fields[k] = fields[k] || []; if (el.checked) fields[k].push(el.value); }
+    else fields[k] = el.value.trim();
+  });
+  const dns = [...dnsBody.rows].map(tr => { const o = {}; tr.querySelectorAll('[data-k]').forEach(i => o[i.dataset.k] = i.value.trim()); return o; })
+    .filter(r => r.host || r.value || r.notes);
+  return { fields, dns };
+}
+function fill(d){
+  frm.reset(); pendingFile = null; $('#evFile').value = '';
+  const f = (d && d.fields) || {};
+  frm.querySelectorAll('[name]').forEach(el => {
+    const v = f[el.name];
+    if (el.type === 'radio') el.checked = v === el.value;
+    else if (el.type === 'checkbox') el.checked = Array.isArray(v) && v.includes(el.value);
+    else el.value = v == null ? '' : v;
+  });
+  if (!f.resp_date) frm.resp_date.value = BOOT.today;
+  if (!d) applyProfile();
+  dnsBody.innerHTML = '';
+  if (d && d.dns && d.dns.length) d.dns.forEach(addDns); else defaultDns();
+  showFile(f.evidence_file);
+  $$('.bad').forEach(x => x.classList.remove('bad'));
+}
+function showFile(v){
+  const box = $('#evLink'); box.textContent = '';
+  if (!v) return;
+  const i = v.lastIndexOf(' | '), name = i > -1 ? v.slice(0, i) : v, url = i > -1 ? v.slice(i + 3) : '';
+  box.append('Attached: ');
+  if (/^https:\/\//.test(url)) { const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = name; box.append(a); }
+  else box.append(name);
+}
+function setState(ref, status, at){
+  REF = ref || ''; STATUS = status || '';
+  $('#refChip').textContent = REF || 'New';
+  $('#stChip').textContent = STATUS || 'Not saved';
+  $('#updChip').hidden = !at; $('#updAt').textContent = at || '';
+}
+
+/* file upload */
+$('#evFile').addEventListener('change', e => {
+  const file = e.target.files[0]; pendingFile = null;
+  if (!file) return;
+  if (file.size > BOOT.maxMb * 1048576) { toast('That file is over ' + BOOT.maxMb + ' MB. Please pick a smaller one.', true); e.target.value = ''; return; }
+  const rd = new FileReader();
+  rd.onload = () => { pendingFile = { name: file.name, mimeType: file.type || 'application/octet-stream', base64: String(rd.result).split(',')[1] }; dirty = true; };
+  rd.readAsDataURL(file);
+});
+
+/* validation for Submit */
+function validate(){
+  $$('.bad').forEach(x => x.classList.remove('bad'));
+  const miss = [];
+  ['resp_name','resp_org','resp_email','host_location'].forEach(k => { const el = frm[k]; if (!el.value.trim()) { miss.push(el); el.classList.add('bad'); } });
+  if (frm.resp_email.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(frm.resp_email.value)) { miss.push(frm.resp_email); frm.resp_email.classList.add('bad'); }
+  ['dom_added','ssl_both','ksa_hosting','own_access'].forEach(k => { if (!frm.querySelector('[name="' + k + '"]:checked')) { const fs = frm.querySelector('[data-req="' + k + '"]'); fs.classList.add('bad'); miss.push(fs); } });
+  if (miss.length) { miss[0].scrollIntoView({behavior:'smooth', block:'center'}); toast('Please complete the fields marked in red (' + miss.length + ').', true); return false; }
+  return true;
+}
+
+async function save(status){
+  const data = collect();
+  busy(true);
+  try {
+    const r = await run('saveResponse', { ref: REF, status: status, fields: data.fields, dns: data.dns, file: pendingFile });
+    pendingFile = null; $('#evFile').value = '';
+    if (r.evidenceFile) { frm.evidence_file.value = r.evidenceFile; showFile(r.evidenceFile); }
+    setState(r.ref, r.status, r.updatedAt); dirty = false;
+    return r;
+  } finally { busy(false); }
+}
+
+$('#bSave').addEventListener('click', async () => {
+  try { const r = await save(STATUS === 'Submitted' ? 'Submitted' : 'Draft'); toast('Saved as ' + r.ref + '. Keep this number to open it again.'); }
+  catch (e) { toast('Could not save: ' + (e.message || e), true); }
+});
+$('#bSubmit').addEventListener('click', async () => {
+  if (!validate()) return;
+  try {
+    const r = await save('Submitted');
+    if (r.notified) toast('Submit complete and Sent By Email');
+    else if (r.notifyError) toast('Submitted and saved as ' + r.ref + ', but the confirmation email could not be sent: ' + r.notifyError, true);
+    else toast('Submitted. Reference ' + r.ref + '. Thank you!');
+  }
+  catch (e) { toast('Could not submit: ' + (e.message || e), true); }
+});
+
+/* print */
+function fitAreas(){ $$('textarea').forEach(t => { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 4) + 'px'; }); }
+window.addEventListener('beforeprint', () => { fitAreas(); $('#pDate').textContent = new Date().toLocaleString('en-GB'); });
+$('#bPrint').addEventListener('click', () => { fitAreas(); $('#pDate').textContent = new Date().toLocaleString('en-GB'); window.print(); });
+
+/* dialogs */
+function openOv(id){ const o = $(id); o.classList.add('on'); const f = o.querySelector('input'); if (f) setTimeout(() => f.focus(), 30); }
+function closeOv(){ $$('.ov.on').forEach(o => o.classList.remove('on')); }
+$$('[data-close]').forEach(b => b.addEventListener('click', closeOv));
+$$('.ov').forEach(o => o.addEventListener('click', e => { if (e.target === o) closeOv(); }));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeOv(); });
+
+$('#bMail').addEventListener('click', () => {
+  if (!$('#mTo').value) $('#mTo').value = frm.resp_email.value || '';
+  if (!$('#mCc').value) $('#mCc').value = BOOT.itoc;
+  if (!$('#mMsg').value) $('#mMsg').value = 'Hello,\n\nPlease find the website domain migration request (sr.edu.sa) below, with a PDF copy attached.\n\nBest regards,\nMohamed ElMahdy, IT Operations Manager, Sulaiman Al Rajhi University';
+  openOv('#ovMail');
+});
+$('#mSend').addEventListener('click', async () => {
+  if (!$('#mTo').value.trim()) { toast('Add at least one recipient.', true); return; }
+  try {
+    const s = await save(STATUS === 'Submitted' ? 'Submitted' : 'Draft');
+    busy(true);
+    const r = await run('emailResponse', { ref: s.ref, to: $('#mTo').value, cc: $('#mCc').value, message: $('#mMsg').value });
+    closeOv(); toast('Sent to ' + r.to.join(', ') + (r.cc.length ? ' (cc ' + r.cc.join(', ') + ')' : '') + '.');
+  } catch (e) { toast('Could not send: ' + (e.message || e), true); }
+  finally { busy(false); }
+});
+
+async function openRef(ref){
+  ref = String(ref || '').trim(); if (!ref) return;
+  busy(true);
+  try { const d = await run('loadResponse', ref); fill(d); setState(d.ref, d.status, d.updatedAt); dirty = false; closeOv(); toast('Opened ' + d.ref + '.'); }
+  catch (e) { toast('Could not open: ' + (e.message || e), true); }
+  finally { busy(false); }
+}
+$('#bOpen').addEventListener('click', async () => {
+  openOv('#ovOpen');
+  const box = $('#openList');
+  try {
+    const rows = await run('listResponses');
+    box.innerHTML = rows.length ? rows.map(r => '<button type="button" data-ref="' + esc(r.ref) + '"><b>' + esc(r.ref) + '</b> · ' + esc(r.status) + '<br><small>' + esc(r.org || '—') + ' · ' + esc(r.updatedAt) + '</small></button>').join('') : '<small>No saved requests yet.</small>';
+  } catch (e) { box.innerHTML = '<small>Could not load the list.</small>'; }
+});
+$('#openList').addEventListener('click', e => { const b = e.target.closest('[data-ref]'); if (b) openRef(b.dataset.ref); });
+$('#openGo').addEventListener('click', () => openRef($('#openRef').value));
+$('#openRef').addEventListener('keydown', e => { if (e.key === 'Enter') openRef($('#openRef').value); });
+
+$('#bNew').addEventListener('click', () => {
+  if (dirty && !armNew) { armNew = true; toast('You have unsaved changes. Click New again to discard them.', true); setTimeout(() => armNew = false, 5000); return; }
+  armNew = false; fill(null); setState('', '', ''); dirty = false; toast('Started a new request.');
+});
+frm.addEventListener('input', () => { dirty = true; });
+frm.addEventListener('change', e => { dirty = true; const b = e.target.closest('.bad'); if (b) b.classList.remove('bad'); });
+window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+/* contact details from the signed-in person's profile (only fills empty boxes) */
+function applyProfile(){
+  const p = BOOT.profile || {}; let used = false;
+  [['resp_name', p.name], ['resp_org', p.org], ['resp_email', p.email || BOOT.email], ['resp_phone', p.phone]].forEach(([k, v]) => {
+    if (v && !frm[k].value) { frm[k].value = v; used = true; }
+  });
+  $('#profNote').hidden = !used;
+}
+
+/* start */
+$('#who').textContent = BOOT.email;
+fill(null);
+if (BOOT.ref) openRef(BOOT.ref);
+}
+</script>
+</body>
+</html>
