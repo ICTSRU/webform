@@ -1,5 +1,11 @@
 # Changelog — Website Domain Migration Request (SRU-ICTD-DNS-MIG-01)
 
+## v2.3 — 2026-12-08
+- Section 2 (SSL & security): removed the "Attach the SSL certificate" upload field and the "Please attach the SSL certificate…" line. The section now has: HTTPS forced for every visitor?, protections in place, and security notes.
+- Sheet column "SSL certificate (attached file)" stays but is no longer filled. Certificates already uploaded stay in their Drive folders.
+- Private-key check kept for the supporting-document upload.
+- Version shown as v2.3.
+
 ## v2.2 — 2026-12-08
 - Section 2 (SSL & security): "SSL certificate for both domains? Yes/No" replaced by an **upload field — Attach the SSL certificate** (.crt/.cer/.pem/.p7b or a PDF/screenshot, ≤ 10 MB). Private-key files (.key/.pfx/.p12/.jks) are refused on screen and on the server.
 - Removed "Renews automatically?".

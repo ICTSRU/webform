@@ -1,5 +1,5 @@
 /**
- * SRU Website Domain Migration — Information Request · v2.2
+ * SRU Website Domain Migration — Information Request · v2.3
  * Web app: https://script.google.com/a/macros/sr.edu.sa/s/AKfycbwxhWA899lwyl6me2gFXJEp6VNNlhcpTrbANlbwRezD0durO0Ox5CVF7f3yK7vfHq7l/exec
  * طلب معلومات نقل الموقع الإلكتروني إلى النطاق الرسمي sr.edu.sa
  *
@@ -16,7 +16,7 @@ const APP = {
   NAME_AR: 'طلب معلومات نقل الموقع الإلكتروني إلى النطاق الرسمي',
   CODE: 'SRU-ICTD-DNS-MIG-01',
   PLATFORM: 'Domain Migration Form',     // name written to AccessLog (read by ITOC Access Monitor)
-  VERSION: '2.2',
+  VERSION: '2.3',
   SHEET_ID: '1EEqJDoI_uBVHSlLQTulfDOp2uHB7kz45aQfy3ZrcARs',   // SRU Website Domain Migration — Responses
   FOLDER_ID: '1mBuyv54VnJUzTmCyua4jUnpkIcAcNBqw',             // Files — uploads and PDFs
   DOMAIN: 'sr.edu.sa',                   // only @sr.edu.sa accounts may use the app
@@ -62,7 +62,6 @@ const FIELDS = [
   ['dom_added',      'sr.edu.sa and www.sr.edu.sa added in Netlify',      '1. Domain & DNS'],
   ['dom_primary',    'Primary domain',                                    '1. Domain & DNS'],
 
-  ['ssl_cert',       'SSL certificate (attached file)',                   '2. SSL & security'],
   ['https_force',    'HTTPS enforced',                                    '2. SSL & security'],
   ['sec_features',   'Security protections in place',                     '2. SSL & security'],
   ['sec_notes',      'Security notes',                                    '2. SSL & security'],
@@ -91,8 +90,8 @@ const FIELDS = [
   ['ictd_notes',     'ICTD review notes',                                 '5. ICTD review (internal)']
 ];
 
-/** Fields that accept an uploaded file (v2.2). */
-const FILE_FIELDS = ['evidence_file', 'ssl_cert'];
+/** Fields that accept an uploaded file. */
+const FILE_FIELDS = ['evidence_file'];
 
 const META_HEADERS = ['Reference', 'Status', 'Created At', 'Updated At', 'Created By', 'Updated By'];
 const DNS_HEADERS = ['Reference', 'Row', 'Type', 'Host / Name', 'Value / Points to', 'TTL', 'Notes', 'Updated At'];
@@ -219,7 +218,7 @@ function saveResponse(payload) {
     const wasSubmitted = rowNum ? String(sh.getRange(rowNum, H['Status'] + 1).getValue()) === 'Submitted' : false;
     if (!ref) ref = nextRef_(sh);
 
-    // v2.2 — uploads per field: SSL certificate + supporting document (each saved in the request's Drive folder)
+    // Uploads per field (saved in the request's Drive folder); v2.3: supporting document only
     const files = Object.assign({}, payload.files || {});
     if (payload.file && payload.file.base64) files.evidence_file = payload.file;   // older pages
     const savedFiles = {};
@@ -230,7 +229,7 @@ function saveResponse(payload) {
       if (/\.(key|pfx|p12|jks)$/i.test(name)) throw new Error('Private keys must not be uploaded. Please attach the public certificate only.');
       const bytes = Utilities.base64Decode(up.base64);
       if (bytes.length > APP.MAX_FILE_MB * 1024 * 1024) throw new Error(name + ' is larger than ' + APP.MAX_FILE_MB + ' MB.');
-      const label = k === 'ssl_cert' ? 'SSL certificate' : 'Supporting document';
+      const label = 'Supporting document';
       const f = refFolder_(ref).createFile(Utilities.newBlob(bytes, up.mimeType || 'application/octet-stream', ref + ' — ' + label + ' — ' + name));
       fields[k] = savedFiles[k] = f.getName() + ' | ' + f.getUrl();
     });

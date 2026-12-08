@@ -7,7 +7,7 @@
 <title>Domain Migration Request · SRU ICTD</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* SRU Website Domain Migration — Information Request · v2.2 · SRU-ICTD-DNS-MIG-01
+/* SRU Website Domain Migration — Information Request · v2.3 · SRU-ICTD-DNS-MIG-01
    VOICE: plain, friendly, official. IDEA: a filled-in institutional request form.
    PICTURE: the form itself, one calm column. COLOUR/TYPE: SRU purple + blue, Cairo.
    LAYOUT: brand bar → tech-band title → toolbar → numbered section cards → footer. */
@@ -136,7 +136,7 @@ td input,td select{min-height:40px;padding:7px 8px;font-size:15px}
     <span class="chip">Status: <b id="stChip">Not saved</b></span>
     <span class="chip" id="updChip" hidden>Saved: <b id="updAt"></b></span>
     <span class="chip">Signed in: <b id="who"></b></span>
-    <span class="chip">SRU-ICTD-DNS-MIG-01 · v2.2</span>
+    <span class="chip">SRU-ICTD-DNS-MIG-01 · v2.3</span>
   </div>
 </div></header>
 
@@ -198,12 +198,9 @@ td input,td select{min-height:40px;padding:7px 8px;font-size:15px}
 
   <section class="card">
     <h2>2. SSL &amp; security <span class="ar">شهادات SSL والأمن</span></h2>
-    <p class="lead">Both addresses need HTTPS. Please attach the SSL certificate issued for sr.edu.sa and www.sr.edu.sa.</p>
+    <p class="lead">Both addresses need HTTPS.</p>
     <div class="body">
-      <label class="f"><span>Attach the SSL certificate<em class="hint">Public certificate only (.crt, .cer, .pem, .p7b, or a PDF/screenshot of it), up to 10 MB. Never send the private key.</em></span>
-        <input type="file" data-file="ssl_cert" accept=".crt,.cer,.pem,.der,.p7b,.p7c,.pdf,.png,.jpg,.jpeg">
-        <input type="hidden" name="ssl_cert"><div class="filelink" data-link="ssl_cert"></div></label>
-      <fieldset class="f"><legend>HTTPS forced for every visitor?</legend>
+      <fieldset class="f full"><legend>HTTPS forced for every visitor?</legend>
         <div class="opts"><label><input type="radio" name="https_force" value="Yes">Yes</label><label><input type="radio" name="https_force" value="No">No</label></div></fieldset>
       <fieldset class="f full"><legend>Which protections are in place?<em class="hint">Tick all that apply.</em></legend>
         <div class="opts">
@@ -273,7 +270,7 @@ td input,td select{min-height:40px;padding:7px 8px;font-size:15px}
 <footer class="sru-footer sru-tech-bg-dark"><div class="in">
   <div class="sru-support"><b>For Support:</b> Dial <span class="star">*</span> <span class="or">or</span> Send email to: <a href="mailto:servicedesk@sr.edu.sa">servicedesk@sr.edu.sa</a></div>
   <a class="sru-itoc" href="https://ictsru.github.io/ITOC/#forms" target="_blank" rel="noopener"><img src="<?!= logos.itoc ?>" alt="ITOC — IT Operations Center"></a>
-  <div class="ver">Domain Migration Request · v2.2</div>
+  <div class="ver">Domain Migration Request · v2.3</div>
 </div></footer>
 
 <!-- Open saved -->
@@ -355,7 +352,7 @@ function fill(d){
   if (!d) applyProfile();
   dnsBody.innerHTML = '';
   if (d && d.dns && d.dns.length) d.dns.forEach(addDns); else defaultDns();
-  ['evidence_file', 'ssl_cert'].forEach(k => showFile(k, f[k]));
+  ['evidence_file'].forEach(k => showFile(k, f[k]));
   $$('.bad').forEach(x => x.classList.remove('bad'));
 }
 function showFile(key, v){
