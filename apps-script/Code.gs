@@ -1,5 +1,5 @@
 /**
- * SRU Website Domain Migration — Information Request · v2.1
+ * SRU Website Domain Migration — Information Request · v2.2
  * Web app: https://script.google.com/a/macros/sr.edu.sa/s/AKfycbwxhWA899lwyl6me2gFXJEp6VNNlhcpTrbANlbwRezD0durO0Ox5CVF7f3yK7vfHq7l/exec
  * طلب معلومات نقل الموقع الإلكتروني إلى النطاق الرسمي sr.edu.sa
  *
@@ -16,7 +16,7 @@ const APP = {
   NAME_AR: 'طلب معلومات نقل الموقع الإلكتروني إلى النطاق الرسمي',
   CODE: 'SRU-ICTD-DNS-MIG-01',
   PLATFORM: 'Domain Migration Form',     // name written to AccessLog (read by ITOC Access Monitor)
-  VERSION: '2.1',
+  VERSION: '2.2',
   SHEET_ID: '1EEqJDoI_uBVHSlLQTulfDOp2uHB7kz45aQfy3ZrcARs',   // SRU Website Domain Migration — Responses
   FOLDER_ID: '1mBuyv54VnJUzTmCyua4jUnpkIcAcNBqw',             // Files — uploads and PDFs
   DOMAIN: 'sr.edu.sa',                   // only @sr.edu.sa accounts may use the app
@@ -62,15 +62,13 @@ const FIELDS = [
   ['dom_added',      'sr.edu.sa and www.sr.edu.sa added in Netlify',      '1. Domain & DNS'],
   ['dom_primary',    'Primary domain',                                    '1. Domain & DNS'],
 
-  ['ssl_both',       'SSL certificate for both domains',                  '2. SSL & security'],
-  ['ssl_renew',      'Automatic certificate renewal',                     '2. SSL & security'],
+  ['ssl_cert',       'SSL certificate (attached file)',                   '2. SSL & security'],
   ['https_force',    'HTTPS enforced',                                    '2. SSL & security'],
   ['sec_features',   'Security protections in place',                     '2. SSL & security'],
   ['sec_notes',      'Security notes',                                    '2. SSL & security'],
 
   ['host_location',  'Where the website is hosted',                       '3. Hosting & compliance'],
   ['data_locations', 'Where data is stored, processed and backed up',     '3. Hosting & compliance'],
-  ['cdn_locations',  'CDN locations',                                     '3. Hosting & compliance'],
   ['ksa_hosting',    'Hosting inside Saudi Arabia available',             '3. Hosting & compliance'],
   ['comp_cst',       'Meets CST regulations',                             '3. Hosting & compliance'],
   ['comp_nca',       'Meets NCA cybersecurity controls (ECC)',            '3. Hosting & compliance'],
@@ -92,6 +90,9 @@ const FIELDS = [
   ['ictd_decision',  'ICTD decision',                                     '5. ICTD review (internal)'],
   ['ictd_notes',     'ICTD review notes',                                 '5. ICTD review (internal)']
 ];
+
+/** Fields that accept an uploaded file (v2.2). */
+const FILE_FIELDS = ['evidence_file', 'ssl_cert'];
 
 const META_HEADERS = ['Reference', 'Status', 'Created At', 'Updated At', 'Created By', 'Updated By'];
 const DNS_HEADERS = ['Reference', 'Row', 'Type', 'Host / Name', 'Value / Points to', 'TTL', 'Notes', 'Updated At'];
@@ -218,13 +219,21 @@ function saveResponse(payload) {
     const wasSubmitted = rowNum ? String(sh.getRange(rowNum, H['Status'] + 1).getValue()) === 'Submitted' : false;
     if (!ref) ref = nextRef_(sh);
 
-    if (payload.file && payload.file.base64) {
-      const bytes = Utilities.base64Decode(payload.file.base64);
-      if (bytes.length > APP.MAX_FILE_MB * 1024 * 1024) throw new Error('The file is larger than ' + APP.MAX_FILE_MB + ' MB.');
-      const blob = Utilities.newBlob(bytes, payload.file.mimeType || 'application/octet-stream', ref + ' — ' + payload.file.name);
-      const f = refFolder_(ref).createFile(blob);
-      fields.evidence_file = f.getName() + ' | ' + f.getUrl();
-    }
+    // v2.2 — uploads per field: SSL certificate + supporting document (each saved in the request's Drive folder)
+    const files = Object.assign({}, payload.files || {});
+    if (payload.file && payload.file.base64) files.evidence_file = payload.file;   // older pages
+    const savedFiles = {};
+    Object.keys(files).forEach(k => {
+      const up = files[k];
+      if (FILE_FIELDS.indexOf(k) === -1 || !up || !up.base64) return;
+      const name = String(up.name || 'file').slice(0, 120);
+      if (/\.(key|pfx|p12|jks)$/i.test(name)) throw new Error('Private keys must not be uploaded. Please attach the public certificate only.');
+      const bytes = Utilities.base64Decode(up.base64);
+      if (bytes.length > APP.MAX_FILE_MB * 1024 * 1024) throw new Error(name + ' is larger than ' + APP.MAX_FILE_MB + ' MB.');
+      const label = k === 'ssl_cert' ? 'SSL certificate' : 'Supporting document';
+      const f = refFolder_(ref).createFile(Utilities.newBlob(bytes, up.mimeType || 'application/octet-stream', ref + ' — ' + label + ' — ' + name));
+      fields[k] = savedFiles[k] = f.getName() + ' | ' + f.getUrl();
+    });
 
     const row = rowNum ? sh.getRange(rowNum, 1, 1, sh.getLastColumn()).getValues()[0] : new Array(sh.getLastColumn()).fill('');
     const set = (h, v) => { if (H[h] !== undefined) row[H[h]] = v; };
@@ -245,7 +254,7 @@ function saveResponse(payload) {
     else sh.appendRow(row);
 
     writeDns_(ss, ref, dns, now);
-    result = { ref: ref, status: status, updatedAt: now, evidenceFile: fields.evidence_file || '', wasSubmitted: wasSubmitted };
+    result = { ref: ref, status: status, updatedAt: now, files: savedFiles, evidenceFile: fields.evidence_file || '', wasSubmitted: wasSubmitted };
   } finally {
     lock.releaseLock();
   }

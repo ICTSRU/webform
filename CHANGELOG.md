@@ -1,5 +1,15 @@
 # Changelog — Website Domain Migration Request (SRU-ICTD-DNS-MIG-01)
 
+## v2.2 — 2026-12-08
+- Section 2 (SSL & security): "SSL certificate for both domains? Yes/No" replaced by an **upload field — Attach the SSL certificate** (.crt/.cer/.pem/.p7b or a PDF/screenshot, ≤ 10 MB). Private-key files (.key/.pfx/.p12/.jks) are refused on screen and on the server.
+- Removed "Renews automatically?".
+- Section 3 (Hosting & compliance): removed "Where are the CDN locations?" (form, Sheet field list, e-mail/PDF summary, cover e-mail). Its old Sheet column stays empty and can be deleted by hand.
+- The certificate is saved in the request's Drive folder ("<ref> — SSL certificate — <file>") with its link in the new Sheet column "SSL certificate (attached file)", in the e-mail/PDF summary, and shown on the form when reopened.
+- The SSL question is no longer required for Submit (the certificate for sr.edu.sa may only exist after the DNS change).
+- Uploads now work per field (SSL certificate + supporting document) instead of a single file.
+- Old Sheet columns "SSL certificate for both domains" and "Automatic certificate renewal" stay but are no longer filled; they can be deleted by hand.
+- Version shown as v2.2.
+
 ## v2.1 — 2026-12-08
 - Auto-deploy switched on for **ICTSRU/webform**: added the missing `.github/workflows/deploy-apps-script.yml` (the GitHub web upload had skipped the hidden folder) and `.gitignore`.
 - First automatic deployment test: every push to `apps-script/**` now creates a new Apps Script version on the same /exec link, labelled "v<VERSION> · <commit>".

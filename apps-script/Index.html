@@ -7,7 +7,7 @@
 <title>Domain Migration Request · SRU ICTD</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* SRU Website Domain Migration — Information Request · v2.1 · SRU-ICTD-DNS-MIG-01
+/* SRU Website Domain Migration — Information Request · v2.2 · SRU-ICTD-DNS-MIG-01
    VOICE: plain, friendly, official. IDEA: a filled-in institutional request form.
    PICTURE: the form itself, one calm column. COLOUR/TYPE: SRU purple + blue, Cairo.
    LAYOUT: brand bar → tech-band title → toolbar → numbered section cards → footer. */
@@ -136,7 +136,7 @@ td input,td select{min-height:40px;padding:7px 8px;font-size:15px}
     <span class="chip">Status: <b id="stChip">Not saved</b></span>
     <span class="chip" id="updChip" hidden>Saved: <b id="updAt"></b></span>
     <span class="chip">Signed in: <b id="who"></b></span>
-    <span class="chip">SRU-ICTD-DNS-MIG-01 · v2.1</span>
+    <span class="chip">SRU-ICTD-DNS-MIG-01 · v2.2</span>
   </div>
 </div></header>
 
@@ -198,12 +198,11 @@ td input,td select{min-height:40px;padding:7px 8px;font-size:15px}
 
   <section class="card">
     <h2>2. SSL &amp; security <span class="ar">شهادات SSL والأمن</span></h2>
-    <p class="lead">Both addresses need HTTPS, with certificates that renew on their own.</p>
+    <p class="lead">Both addresses need HTTPS. Please attach the SSL certificate issued for sr.edu.sa and www.sr.edu.sa.</p>
     <div class="body">
-      <fieldset class="f" data-req="ssl_both"><legend>SSL certificate for both domains? <i class="req">*</i></legend>
-        <div class="opts"><label><input type="radio" name="ssl_both" value="Yes">Yes</label><label><input type="radio" name="ssl_both" value="No">No</label></div></fieldset>
-      <fieldset class="f"><legend>Renews automatically?</legend>
-        <div class="opts"><label><input type="radio" name="ssl_renew" value="Yes">Yes</label><label><input type="radio" name="ssl_renew" value="No">No</label></div></fieldset>
+      <label class="f"><span>Attach the SSL certificate<em class="hint">Public certificate only (.crt, .cer, .pem, .p7b, or a PDF/screenshot of it), up to 10 MB. Never send the private key.</em></span>
+        <input type="file" data-file="ssl_cert" accept=".crt,.cer,.pem,.der,.p7b,.p7c,.pdf,.png,.jpg,.jpeg">
+        <input type="hidden" name="ssl_cert"><div class="filelink" data-link="ssl_cert"></div></label>
       <fieldset class="f"><legend>HTTPS forced for every visitor?</legend>
         <div class="opts"><label><input type="radio" name="https_force" value="Yes">Yes</label><label><input type="radio" name="https_force" value="No">No</label></div></fieldset>
       <fieldset class="f full"><legend>Which protections are in place?<em class="hint">Tick all that apply.</em></legend>
@@ -226,7 +225,6 @@ td input,td select{min-height:40px;padding:7px 8px;font-size:15px}
       <fieldset class="f" data-req="ksa_hosting"><legend>Can it be hosted inside Saudi Arabia? <i class="req">*</i></legend>
         <div class="opts"><label><input type="radio" name="ksa_hosting" value="Yes">Yes</label><label><input type="radio" name="ksa_hosting" value="No">No</label><label><input type="radio" name="ksa_hosting" value="Not sure">Not sure</label></div></fieldset>
       <label class="f full"><span>Where is the data stored, processed and backed up?</span><textarea name="data_locations"></textarea></label>
-      <label class="f full"><span>Where are the CDN locations?<em class="hint">Does the CDN have points of presence in Saudi Arabia?</em></span><textarea name="cdn_locations"></textarea></label>
       <div class="f full"><span style="font-weight:700;font-size:15px">Does the setup meet these requirements?</span>
         <table class="comp"><thead><tr><th>Requirement</th><th>Answer</th></tr></thead><tbody>
           <tr><td>CST regulations</td><td><div class="opts"><label><input type="radio" name="comp_cst" value="Yes">Yes</label><label><input type="radio" name="comp_cst" value="Partly">Partly</label><label><input type="radio" name="comp_cst" value="No">No</label><label><input type="radio" name="comp_cst" value="Not sure">Not sure</label></div></td></tr>
@@ -235,8 +233,8 @@ td input,td select{min-height:40px;padding:7px 8px;font-size:15px}
         </tbody></table></div>
       <label class="f full"><span>Compliance notes</span><textarea name="comp_notes"></textarea></label>
       <label class="f"><span>Link to supporting document</span><input type="url" name="evidence_link" placeholder="https://"></label>
-      <label class="f"><span>Or upload it<em class="hint">PDF or image, up to 10 MB. Saved to the ICTD Drive folder.</em></span><input type="file" id="evFile" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx">
-        <input type="hidden" name="evidence_file"><div class="filelink" id="evLink"></div></label>
+      <label class="f"><span>Or upload it<em class="hint">PDF or image, up to 10 MB. Saved to the ICTD Drive folder.</em></span><input type="file" data-file="evidence_file" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx">
+        <input type="hidden" name="evidence_file"><div class="filelink" data-link="evidence_file"></div></label>
       <label class="f full"><span>If the current hosting doesn't meet these rules, what are the options inside Saudi Arabia?</span><textarea name="ksa_alternatives"></textarea></label>
     </div>
   </section>
@@ -275,7 +273,7 @@ td input,td select{min-height:40px;padding:7px 8px;font-size:15px}
 <footer class="sru-footer sru-tech-bg-dark"><div class="in">
   <div class="sru-support"><b>For Support:</b> Dial <span class="star">*</span> <span class="or">or</span> Send email to: <a href="mailto:servicedesk@sr.edu.sa">servicedesk@sr.edu.sa</a></div>
   <a class="sru-itoc" href="https://ictsru.github.io/ITOC/#forms" target="_blank" rel="noopener"><img src="<?!= logos.itoc ?>" alt="ITOC — IT Operations Center"></a>
-  <div class="ver">Domain Migration Request · v2.1</div>
+  <div class="ver">Domain Migration Request · v2.2</div>
 </div></footer>
 
 <!-- Open saved -->
@@ -308,7 +306,7 @@ const BOOT = <?!= boot ?>;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const frm = $('#frm'), dnsBody = $('#dnsBody');
 const TYPES = ['A','AAAA','CNAME','TXT','CAA','ALIAS / ANAME','Other'];
-let REF = '', STATUS = '', pendingFile = null, dirty = false, armNew = false;
+let REF = '', STATUS = '', pendingFiles = {}, dirty = false, armNew = false;
 const run = (fn, ...args) => new Promise((res, rej) => google.script.run.withSuccessHandler(res).withFailureHandler(e => rej(e))[fn](...args));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -345,7 +343,7 @@ function collect(){
   return { fields, dns };
 }
 function fill(d){
-  frm.reset(); pendingFile = null; $('#evFile').value = '';
+  frm.reset(); pendingFiles = {}; $$('input[data-file]').forEach(i => i.value = '');
   const f = (d && d.fields) || {};
   frm.querySelectorAll('[name]').forEach(el => {
     const v = f[el.name];
@@ -357,11 +355,11 @@ function fill(d){
   if (!d) applyProfile();
   dnsBody.innerHTML = '';
   if (d && d.dns && d.dns.length) d.dns.forEach(addDns); else defaultDns();
-  showFile(f.evidence_file);
+  ['evidence_file', 'ssl_cert'].forEach(k => showFile(k, f[k]));
   $$('.bad').forEach(x => x.classList.remove('bad'));
 }
-function showFile(v){
-  const box = $('#evLink'); box.textContent = '';
+function showFile(key, v){
+  const box = $('[data-link="' + key + '"]'); if (!box) return; box.textContent = '';
   if (!v) return;
   const i = v.lastIndexOf(' | '), name = i > -1 ? v.slice(0, i) : v, url = i > -1 ? v.slice(i + 3) : '';
   box.append('Attached: ');
@@ -376,14 +374,15 @@ function setState(ref, status, at){
 }
 
 /* file upload */
-$('#evFile').addEventListener('change', e => {
-  const file = e.target.files[0]; pendingFile = null;
+$$('input[data-file]').forEach(inp => inp.addEventListener('change', e => {
+  const key = inp.dataset.file, file = e.target.files[0]; delete pendingFiles[key];
   if (!file) return;
   if (file.size > BOOT.maxMb * 1048576) { toast('That file is over ' + BOOT.maxMb + ' MB. Please pick a smaller one.', true); e.target.value = ''; return; }
+  if (/\.(key|pfx|p12|jks)$/i.test(file.name)) { toast('That looks like a private key. Please attach the public certificate only.', true); e.target.value = ''; return; }
   const rd = new FileReader();
-  rd.onload = () => { pendingFile = { name: file.name, mimeType: file.type || 'application/octet-stream', base64: String(rd.result).split(',')[1] }; dirty = true; };
+  rd.onload = () => { pendingFiles[key] = { name: file.name, mimeType: file.type || 'application/octet-stream', base64: String(rd.result).split(',')[1] }; dirty = true; };
   rd.readAsDataURL(file);
-});
+}));
 
 /* validation for Submit */
 function validate(){
@@ -391,7 +390,7 @@ function validate(){
   const miss = [];
   ['resp_name','resp_org','resp_email','host_location'].forEach(k => { const el = frm[k]; if (!el.value.trim()) { miss.push(el); el.classList.add('bad'); } });
   if (frm.resp_email.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(frm.resp_email.value)) { miss.push(frm.resp_email); frm.resp_email.classList.add('bad'); }
-  ['dom_added','ssl_both','ksa_hosting','own_access'].forEach(k => { if (!frm.querySelector('[name="' + k + '"]:checked')) { const fs = frm.querySelector('[data-req="' + k + '"]'); fs.classList.add('bad'); miss.push(fs); } });
+  ['dom_added','ksa_hosting','own_access'].forEach(k => { if (!frm.querySelector('[name="' + k + '"]:checked')) { const fs = frm.querySelector('[data-req="' + k + '"]'); fs.classList.add('bad'); miss.push(fs); } });
   if (miss.length) { miss[0].scrollIntoView({behavior:'smooth', block:'center'}); toast('Please complete the fields marked in red (' + miss.length + ').', true); return false; }
   return true;
 }
@@ -400,9 +399,9 @@ async function save(status){
   const data = collect();
   busy(true);
   try {
-    const r = await run('saveResponse', { ref: REF, status: status, fields: data.fields, dns: data.dns, file: pendingFile });
-    pendingFile = null; $('#evFile').value = '';
-    if (r.evidenceFile) { frm.evidence_file.value = r.evidenceFile; showFile(r.evidenceFile); }
+    const r = await run('saveResponse', { ref: REF, status: status, fields: data.fields, dns: data.dns, files: pendingFiles });
+    pendingFiles = {}; $$('input[data-file]').forEach(i => i.value = '');
+    Object.entries(r.files || {}).forEach(([k, v]) => { if (frm[k]) frm[k].value = v; showFile(k, v); });
     setState(r.ref, r.status, r.updatedAt); dirty = false;
     return r;
   } finally { busy(false); }
