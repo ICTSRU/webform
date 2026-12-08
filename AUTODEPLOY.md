@@ -13,7 +13,7 @@ Live web app: https://script.google.com/a/macros/sr.edu.sa/s/AKfycbwxhWA899lwyl6
 
 | # | Step | Where |
 |---|---|---|
-| 1 | Create a **private** repository, e.g. **`ICTSRU/domain-migration`** (private because `Code.gs` lists staff e-mails). Upload the **contents** of this folder, including the hidden `.github/` folder and `.gitignore`. | GitHub |
+| 1 | Repository: **`ICTSRU/webform`**. (Uploading through the GitHub website skips hidden folders: `.github/workflows/` must be added with git or by creating the file in the web editor.) Ideally make it **private** (private because `Code.gs` lists staff e-mails). Upload the **contents** of this folder, including the hidden `.github/` folder and `.gitignore`. | GitHub |
 | 2 | **Apps Script API → ON** for the account that owns the project (already ON if you did this for the SOP platform). | script.google.com/home/usersettings |
 | 3 | **`CLASPRC_JSON`**: the whole content of `~/.clasprc.json` from `npx @google/clasp@2.4.2 login` (Windows: `C:\Users\<you>\.clasprc.json`). If you already made it for ICTSRU/SOP with the **same Google account**, reuse the same content. | Your computer |
 | 4 | **`SCRIPT_ID`**: Apps Script ▸ ⚙️ Project Settings ▸ IDs ▸ **Script ID** | Apps Script editor |

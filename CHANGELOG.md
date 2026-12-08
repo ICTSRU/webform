@@ -1,5 +1,10 @@
 # Changelog — Website Domain Migration Request (SRU-ICTD-DNS-MIG-01)
 
+## v2.1 — 2026-12-08
+- Auto-deploy switched on for **ICTSRU/webform**: added the missing `.github/workflows/deploy-apps-script.yml` (the GitHub web upload had skipped the hidden folder) and `.gitignore`.
+- First automatic deployment test: every push to `apps-script/**` now creates a new Apps Script version on the same /exec link, labelled "v<VERSION> · <commit>".
+- Version shown as v2.1.
+
 ## v2.0 — 2026-12-08
 - New **Regulatory references · المرجعية التنظيمية** strip under the intro with the logos supplied by ICTD: National Cybersecurity Authority (NCA), Communications, Space & Technology Commission (CST), Saudi Data & AI Authority (SDAIA), each with a one-line note of what it covers in this form (bilingual). Shown on screen and in print; three across on desktop, stacked on phones.
 - E-mail / PDF summary: a highlighted "Regulatory references" line naming the three authorities (text only, since e-mail clients block embedded images).
