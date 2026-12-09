@@ -1,5 +1,11 @@
 # Changelog — Website Domain Migration Request (SRU-ICTD-DNS-MIG-01)
 
+## v2.4 — 2026-12-09
+- Mandatory fields now show a **red border** (light red background) until they are filled in: Your name, Organization / department, Email (also while the address is invalid), Where is the website hosted, and the Yes/No choices for domains added to Netlify, hosting inside Saudi Arabia, and owner-level access. The border returns to normal as soon as the field is answered.
+- Short note under the intro: "Fields with a red border and * are mandatory" (English and Arabic).
+- Red borders are not printed.
+- Version shown as v2.4.
+
 ## v2.3 — 2026-12-08
 - Section 2 (SSL & security): removed the "Attach the SSL certificate" upload field and the "Please attach the SSL certificate…" line. The section now has: HTTPS forced for every visitor?, protections in place, and security notes.
 - Sheet column "SSL certificate (attached file)" stays but is no longer filled. Certificates already uploaded stay in their Drive folders.

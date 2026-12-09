@@ -7,7 +7,7 @@
 <title>Domain Migration Request · SRU ICTD</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* SRU Website Domain Migration — Information Request · v2.3 · SRU-ICTD-DNS-MIG-01
+/* SRU Website Domain Migration — Information Request · v2.4 · SRU-ICTD-DNS-MIG-01
    VOICE: plain, friendly, official. IDEA: a filled-in institutional request form.
    PICTURE: the form itself, one calm column. COLOUR/TYPE: SRU purple + blue, Cairo.
    LAYOUT: brand bar → tech-band title → toolbar → numbered section cards → footer. */
@@ -66,6 +66,10 @@ input[type=text],input[type=email],input[type=tel],input[type=url],input[type=da
 textarea{min-height:84px;resize:vertical}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
 .opts label{display:inline-flex;align-items:center;gap:7px;border:1px solid #cfc4e0;border-radius:4px;padding:8px 12px;min-height:44px;cursor:pointer;font-size:15px;background:#fff}
+/* v2.4 — mandatory fields keep a red border until they are filled in (empty or invalid e-mail) */
+input[required]:invalid{border:2px solid var(--err);background:#fff8f7}
+fieldset[data-req]:not(:has(input:checked)) .opts label{border:2px solid var(--err);background:#fff8f7}
+.reqnote{font-size:13px;color:var(--mut);margin:0 0 14px}.reqnote b{color:var(--err)}
 .opts label:has(input:checked){border-color:var(--p);background:var(--pl);color:var(--pd);font-weight:700}
 .opts input{accent-color:var(--p);width:18px;height:18px;margin:0}
 .bad{outline:2px solid var(--err);outline-offset:3px;border-radius:4px}
@@ -111,6 +115,7 @@ td input,td select{min-height:40px;padding:7px 8px;font-size:15px}
   .hero{color:var(--pd);padding:8px 0;border-bottom:2px solid var(--p)}
   .chip{border-color:#cfc4e0;background:#fff}
   .card{border-color:#ddd}.card>h2{background:#f3f0f8;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  input[required]:invalid,fieldset[data-req] .opts label{border:1px solid #ccc!important;background:#fff!important}
   .card input[type],.card select,.card textarea{min-height:0;padding:4px 6px;font-size:12px;border-color:#ccc}
   textarea{resize:none;overflow:hidden}
   ::placeholder{color:transparent}
@@ -136,7 +141,7 @@ td input,td select{min-height:40px;padding:7px 8px;font-size:15px}
     <span class="chip">Status: <b id="stChip">Not saved</b></span>
     <span class="chip" id="updChip" hidden>Saved: <b id="updAt"></b></span>
     <span class="chip">Signed in: <b id="who"></b></span>
-    <span class="chip">SRU-ICTD-DNS-MIG-01 · v2.3</span>
+    <span class="chip">SRU-ICTD-DNS-MIG-01 · v2.4</span>
   </div>
 </div></header>
 
@@ -155,6 +160,7 @@ td input,td select{min-height:40px;padding:7px 8px;font-size:15px}
   <section class="intro">
     <p>Moving the university website from <b>new.sr.edu.sa</b> to the official address <b>sr.edu.sa</b>. ICTD manages the university's DNS (hosted with GoDaddy) and will make the switch once the checks below are done.</p>
     <p><mark class="reg">Please fill in the information below as per the requirements of the regulatory authorities.</mark> Short answers are fine, and you can save a draft and come back later.</p>
+    <p class="reqnote no-print">Fields with a <b>red border</b> and <b>*</b> are mandatory. · <span class="ar">الحقول ذات الإطار الأحمر و * إلزامية.</span></p>
     <p class="ar">نقل موقع الجامعة من new.sr.edu.sa إلى النطاق الرسمي sr.edu.sa. <mark class="reg">يرجى تعبئة المعلومات أدناه وفقًا لمتطلبات الجهات التنظيمية</mark>، ويمكن حفظ مسودة والعودة إليها لاحقًا.</p>
   </section>
 
@@ -270,7 +276,7 @@ td input,td select{min-height:40px;padding:7px 8px;font-size:15px}
 <footer class="sru-footer sru-tech-bg-dark"><div class="in">
   <div class="sru-support"><b>For Support:</b> Dial <span class="star">*</span> <span class="or">or</span> Send email to: <a href="mailto:servicedesk@sr.edu.sa">servicedesk@sr.edu.sa</a></div>
   <a class="sru-itoc" href="https://ictsru.github.io/ITOC/#forms" target="_blank" rel="noopener"><img src="<?!= logos.itoc ?>" alt="ITOC — IT Operations Center"></a>
-  <div class="ver">Domain Migration Request · v2.3</div>
+  <div class="ver">Domain Migration Request · v2.4</div>
 </div></footer>
 
 <!-- Open saved -->

@@ -1,5 +1,5 @@
 /**
- * SRU Website Domain Migration — Information Request · v2.3
+ * SRU Website Domain Migration — Information Request · v2.4
  * Web app: https://script.google.com/a/macros/sr.edu.sa/s/AKfycbwxhWA899lwyl6me2gFXJEp6VNNlhcpTrbANlbwRezD0durO0Ox5CVF7f3yK7vfHq7l/exec
  * طلب معلومات نقل الموقع الإلكتروني إلى النطاق الرسمي sr.edu.sa
  *
@@ -16,7 +16,7 @@ const APP = {
   NAME_AR: 'طلب معلومات نقل الموقع الإلكتروني إلى النطاق الرسمي',
   CODE: 'SRU-ICTD-DNS-MIG-01',
   PLATFORM: 'Domain Migration Form',     // name written to AccessLog (read by ITOC Access Monitor)
-  VERSION: '2.3',
+  VERSION: '2.4',
   SHEET_ID: '1EEqJDoI_uBVHSlLQTulfDOp2uHB7kz45aQfy3ZrcARs',   // SRU Website Domain Migration — Responses
   FOLDER_ID: '1mBuyv54VnJUzTmCyua4jUnpkIcAcNBqw',             // Files — uploads and PDFs
   DOMAIN: 'sr.edu.sa',                   // only @sr.edu.sa accounts may use the app

@@ -1,4 +1,4 @@
-# Website Domain Migration — Information Request · v2.3
+# Website Domain Migration — Information Request · v2.4
 
 **Web app:** https://script.google.com/a/macros/sr.edu.sa/s/AKfycbwxhWA899lwyl6me2gFXJEp6VNNlhcpTrbANlbwRezD0durO0Ox5CVF7f3yK7vfHq7l/exec
 **طلب معلومات نقل الموقع الإلكتروني إلى النطاق الرسمي sr.edu.sa** · Form code `SRU-ICTD-DNS-MIG-01`
@@ -50,7 +50,7 @@ Uploads and PDFs go into the Files folder, one sub-folder per reference.
 ## Manual setup (first time only — for automatic updates afterwards see AUTODEPLOY.md)
 
 1. Sign in to Google as the account that will run the app and send the e-mails. **Use `itoc@sr.edu.sa`** so e-mails go out from the ITOC mailbox. The Sheet and folders are owned by m.elmahdy@sr.edu.sa: first share the project folder with itoc@sr.edu.sa as **Editor** (or deploy from m.elmahdy@sr.edu.sa).
-2. Go to <https://script.google.com> → **New project** → rename it `SRU Domain Migration Form v2.3`.
+2. Go to <https://script.google.com> → **New project** → rename it `SRU Domain Migration Form v2.4`.
 3. **Project Settings** → tick **Show "appsscript.json" manifest file in editor**.
 4. Paste the files: `Code.gs`, `Logos.gs` (add a script file named `Logos`), and add HTML files named exactly `Index` and `BrandStyles` (paste `Index.html` / `BrandStyles.html`). Replace `appsscript.json` with the one here.
 5. Make sure **Services → People API** is listed (the manifest adds it). Select the function **`setup`** → **Run** → approve the permissions (v1.4 asks for directory and contacts read access, used only to fill in Contact details). It connects to the existing Sheet and folder and checks the tabs; the log shows their links.
