@@ -1,5 +1,5 @@
 /**
- * SRU Website Domain Migration — Information Request · v2.4
+ * SRU Website Domain Migration — Information Request · v2.5
  * Web app: https://script.google.com/a/macros/sr.edu.sa/s/AKfycbwxhWA899lwyl6me2gFXJEp6VNNlhcpTrbANlbwRezD0durO0Ox5CVF7f3yK7vfHq7l/exec
  * طلب معلومات نقل الموقع الإلكتروني إلى النطاق الرسمي sr.edu.sa
  *
@@ -16,7 +16,7 @@ const APP = {
   NAME_AR: 'طلب معلومات نقل الموقع الإلكتروني إلى النطاق الرسمي',
   CODE: 'SRU-ICTD-DNS-MIG-01',
   PLATFORM: 'Domain Migration Form',     // name written to AccessLog (read by ITOC Access Monitor)
-  VERSION: '2.4',
+  VERSION: '2.5',
   SHEET_ID: '1EEqJDoI_uBVHSlLQTulfDOp2uHB7kz45aQfy3ZrcARs',   // SRU Website Domain Migration — Responses
   FOLDER_ID: '1mBuyv54VnJUzTmCyua4jUnpkIcAcNBqw',             // Files — uploads and PDFs
   DOMAIN: 'sr.edu.sa',                   // only @sr.edu.sa accounts may use the app
@@ -49,6 +49,16 @@ const SUBMIT_NOTIFY_CC = [
   'f.alaieri@sr.edu.sa',
   'n.nawaz@sr.edu.sa'
 ];
+/**
+ * v2.5 — Fixed contact details for named users. These come first (before the Users tab and the
+ * directory) and fill Contact details right after sign-in. They are also copied to the Users tab.
+ */
+const PROFILE_OVERRIDES = {
+  'f.alaieri@sr.edu.sa': { name: 'Dr. Fahad Alaieri',  org: 'Digital Transformation Department', phone: '1340' },
+  'm.elmahdy@sr.edu.sa': { name: 'Mohamed ElMahdy',    org: 'ITOC - ICTD',                       phone: '1410' },
+  'nabounar@sr.edu.sa':  { name: 'Dr. Nasser Abounar', org: 'ICTD - CIO',                        phone: '1400' }
+};
+
 const USER_HEADERS = ['Email', 'Name', 'Organization / Department', 'Phone', 'Active', 'Source', 'Updated At'];
 
 /** Every form field, in order: [key, label, section]. Keys match the `name` attributes in Index.html. */
@@ -383,6 +393,17 @@ function users_() {
 /** Contact details for the signed-in person: Users tab first, then the university directory, then contacts. */
 function getProfile_(email) {
   const u = users_()[email] || {};
+  const o = PROFILE_OVERRIDES[email];
+  if (o) {                             // v2.5 — fixed details win; keep the Users tab in step
+    const p = { email: email, name: o.name || u.name || '', org: o.org || u.org || '', phone: o.phone || u.phone || '' };
+    if (u.row && (u.name !== p.name || u.org !== p.org || u.phone !== p.phone)) {
+      const sh = usersSheet_();
+      sh.getRange(u.row, 2, 1, 3).setValues([[p.name, p.org, p.phone]]);
+      sh.getRange(u.row, 6, 1, 2).setValues([['Fixed (Code.gs)', stamp_()]]);
+      CacheService.getScriptCache().remove('users_v1');
+    }
+    return p;
+  }
   const p = { email: email, name: u.name || '', org: u.org || '', phone: u.phone || '' };
   if (p.name && p.org && p.phone) return p;
   const d = lookupPerson_(email);

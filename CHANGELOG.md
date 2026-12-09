@@ -1,5 +1,13 @@
 # Changelog — Website Domain Migration Request (SRU-ICTD-DNS-MIG-01)
 
+## v2.5 — 2026-12-09
+- Fixed contact details after sign-in (new `PROFILE_OVERRIDES` in `Code.gs`, applied before the Users tab and the directory):
+  - f.alaieri@sr.edu.sa → Dr. Fahad Alaieri · Digital Transformation Department · 1340
+  - m.elmahdy@sr.edu.sa → Mohamed ElMahdy · ITOC - ICTD · 1410
+  - nabounar@sr.edu.sa → Dr. Nasser Abounar · ICTD - CIO · 1400
+- The same details are written to the Users tab (Source = "Fixed (Code.gs)") on their next sign-in.
+- Version shown as v2.5.
+
 ## v2.4 — 2026-12-09
 - Mandatory fields now show a **red border** (light red background) until they are filled in: Your name, Organization / department, Email (also while the address is invalid), Where is the website hosted, and the Yes/No choices for domains added to Netlify, hosting inside Saudi Arabia, and owner-level access. The border returns to normal as soon as the field is answered.
 - Short note under the intro: "Fields with a red border and * are mandatory" (English and Arabic).
